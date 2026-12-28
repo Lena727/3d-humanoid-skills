@@ -2,6 +2,21 @@
 
 An AI skill that guides coding agents through posing, animating, and debugging rigged 3D characters. Start with a character and a shot, or describe a specific problem like a foot sliding during a turn.
 
+## A deep squat and a lighter · with and without the skill
+
+Two independent agents animated an adult woman settling into a squat, lighting a cigarette and exhaling. **A** worked without the skill. **B** used it. Both used the same **VRoid HairSample_Female** base, adidas tracksuit and camera. Each agent controlled the hands, face and props.
+
+![Side-by-side animation. Both characters squat, then a close-up shows the cigarette and lighter meeting before the exhale.](examples/squat/squat.webp)
+
+Watch the lighter at **2.75 seconds**. A ignites it while still moving into position. B lines it up first. Both keep their ankles planted.
+
+**AI session** · GPT-6.3 Astra (conversation label, individual model IDs unavailable) · **Reasoning** · Medium for both · **Clip** · 6 seconds at 24 fps, silent
+
+[Watch MP4](examples/squat/squat.mp4) · [Scripts, contact measurements and replay instructions](examples/squat/NOTES.md)
+
+<details>
+<summary>Earlier comparison · VRoid tap dance</summary>
+
 ## Tap dance · with and without the skill
 
 Two independent agents animated the same **VRoid HairSample_Male** rig. Both used the same camera and a silent eight-count loop at 120 BPM (4 seconds, 30 fps). The session label was **GPT-6.3 Astra** with **medium** reasoning set for both agents. Separate agent model IDs were unavailable.
@@ -11,6 +26,8 @@ Two independent agents animated the same **VRoid HairSample_Male** rig. Both use
 Watch the last two beats. **A** kicks forward while **B** taps sideways and closes with a stomp. Each agent chose its own choreography, so this single run illustrates the difference without establishing a winner.
 
 [Play or download MP4](examples/tap/tap.mp4) · [Motion scripts, measurements and replay instructions](examples/tap/NOTES.md)
+
+</details>
 
 ## Why use it?
 
