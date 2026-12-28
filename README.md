@@ -2,6 +2,16 @@
 
 An AI skill that guides coding agents through posing, animating, and debugging rigged 3D characters. Start with a character and a shot, or describe a specific problem like a foot sliding during a turn.
 
+## Tap dance · with and without the skill
+
+Two independent agents animated the same **VRoid HairSample_Male** rig. Both used the same camera and a silent eight-count loop at 120 BPM (4 seconds, 30 fps). The session label was **GPT-6.3 Astra** with **medium** reasoning set for both agents. Separate agent model IDs were unavailable.
+
+![Synchronized tap dance with full-body and close-up views. A on the left dances without the skill. B on the right uses it.](examples/tap/tap.webp)
+
+Watch the last two beats. **A** kicks forward while **B** taps sideways and closes with a stomp. Each agent chose its own choreography, so this single run illustrates the difference without establishing a winner.
+
+[Play or download MP4](examples/tap/tap.mp4) · [Motion scripts, measurements and replay instructions](examples/tap/NOTES.md)
+
 ## Why use it?
 
 - **Catch subtle pose errors.** Check which way a palm faces, whether a knee bends correctly, and where a foot should stay planted.
