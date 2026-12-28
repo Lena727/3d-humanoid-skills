@@ -1,0 +1,14 @@
+interface:
+  display_name: Pose 3D Humanoids
+  short_description: Pose, animate, and simulate rigged 3D characters
+  default_prompt: Use $pose-3d-humanoids to make an in-place walk cycle for my rigged
+    character and verify foot contact.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

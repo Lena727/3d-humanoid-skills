@@ -1,0 +1,16 @@
+positive_motion,min_deg,max_deg
+neck_flexion_total,-25,30
+neck_turn_toward_side,-45,45
+trunk_flexion_total,-10,35
+trunk_twist_total,-25,25
+shoulder_flexion_total,-25,120
+shoulder_abduction_total,0,110
+elbow_flexion,0,130
+forearm_pronation,-65,65
+wrist_flexion,-45,45
+wrist_ulnar_deviation,-10,20
+hip_flexion,-10,100
+hip_abduction,-15,30
+knee_flexion,0,120
+ankle_dorsiflexion,-35,10
+toe_extension,0,35
