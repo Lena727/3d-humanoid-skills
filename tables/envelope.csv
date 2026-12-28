@@ -8,7 +8,7 @@ trunk_twist_total,-30,30,10,dva
 shoulder_flexion_total,-40,170,8.6,cdc_sd+dva
 shoulder_abduction_total,-30,150,10,dva
 shoulder_outward_rotation,-40,90,10,dva
-glenohumeral_elevation,0,97,5.5,bone_pin
+glenohumeral_elevation,0,120,5,rhythm
 elbow_flexion,-4,148,6.4,cdc_sd
 forearm_pronation,-87,80,7,cdc_sd
 wrist_flexion,-60,70,10,dva

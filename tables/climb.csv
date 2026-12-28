@@ -1,0 +1,8 @@
+quantity,low,high,unit,source
+rung_spacing_m,0.25,0.36,metre,osha
+rung_to_wall_m,0.18,,metre,osha
+overhead_grip_of_body_height,1.10,1.20,ratio,vroid
+comfortable_reach_of_limb,0.80,0.95,ratio,choice
+foot_move_s,0.25,0.35,second,vroid
+hand_move_s,0.30,0.40,second,vroid
+push_s,0.35,0.45,second,vroid

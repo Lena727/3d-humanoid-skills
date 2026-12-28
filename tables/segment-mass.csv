@@ -1,0 +1,9 @@
+segment,mass_female,mass_male,com_female,com_male,from
+head,0.0668,0.0694,0.4841,0.5002,neck
+trunk,0.4257,0.4346,0.4964,0.5138,neck
+upper_arm,0.0255,0.0271,0.5754,0.5772,shoulder
+forearm,0.0138,0.0162,0.4559,0.4574,elbow
+hand,0.0056,0.0061,0.7474,0.7900,wrist
+thigh,0.1478,0.1416,0.3612,0.4095,hip
+shank,0.0481,0.0433,0.4352,0.4395,knee
+foot,0.0129,0.0137,0.4014,0.4415,heel

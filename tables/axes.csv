@@ -1,0 +1,9 @@
+system,up,character_faces,character_right,handedness,unit
+vrm0,+Y,-Z,+X,right,metre
+vrm1,+Y,+Z,-X,right,metre
+gltf,+Y,+Z,-X,right,metre
+threejs,+Y,+Z,-X,right,metre
+blender,+Z,-Y,-X,right,metre
+maya,+Y,+Z,-X,right,centimetre
+unity,+Y,+Z,+X,left,metre
+unreal,+Z,+X,+Y,left,centimetre

@@ -1,1 +1,5 @@
 __pycache__/
+examples/climb/motion.json
+examples/climb/plan.json
+examples/climb/frames/
+*.vrm

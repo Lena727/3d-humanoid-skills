@@ -1,6 +1,21 @@
 # Pose 3D Humanoids
 
-An AI skill that guides coding agents through posing, animating, and debugging rigged 3D characters. Start with a character and a shot, or describe a specific problem like a foot sliding during a turn.
+A library for AI agents that pose, animate and debug rigged 3D characters. Every entry reads "what to do if X", with one answer, the current number and a way to check it. The agent names the job, reads the questions that belong to it before the first key, and looks up the rest while working.
+
+```sh
+python3 code/ask.py --task jump climb                     # all questions of the job, answered, in working order
+python3 code/ask.py knee jumps to the other side          # one problem, one answer
+```
+
+**171 questions** in [the index](answers/INDEX.md): rigs and axes, legs, arms, balance, floor work, jumps, climbing, rhythm, clothing, faces, physics, creatures, export and checking.
+
+## "Make an animation of jumping and climbing"
+
+One request, one plan written from the library's answers, solved and checked by its own tools. No motion capture and no 3D program.
+
+![Contact sheet. The character crouches, jumps to a hold, climbs a wall and stands up on top.](examples/climb/climb.webp)
+
+[Watch MP4](examples/climb/climb.mp4) · [Plan, measurements and what is still imperfect](examples/climb/NOTES.md)
 
 ## A deep squat and a lighter · with and without the skill
 
@@ -45,7 +60,15 @@ Point your agent to [SKILL.md](SKILL.md) and give it the rig and animation clip.
 
 ## How it is built
 
-[SKILL.md](SKILL.md) is a short router. It sends the agent to the one or two guides in [references](references/) that fit the task, and those point to the numbers in [tables](tables/). Change a number in one CSV and both the guides and the audit follow it.
+| Part | Holds |
+|---|---|
+| [SKILL.md](SKILL.md) | The way in: name the job, read its questions, build, check |
+| [answers](answers/INDEX.md) | Question, answer, number, check and the basis of each claim |
+| [tables](tables/) | Every number, with its source. Change a row and all answers and tools follow |
+| [references](references/) | Longer guides behind the answers |
+| [code](code/) | Search, joint audit, and for VRM avatars a motion solver, preview and VRMA export |
+
+To add an answer copy the form of any entry in [answers](answers/), then run `python3 code/ask.py --index` and the tests. The tests fail when a number, link or guide section is orphaned.
 
 ## Check a clip
 
@@ -53,7 +76,7 @@ Point your agent to [SKILL.md](SKILL.md) and give it the rig and animation clip.
 python3 code/pose_audit.py --vrm actor.vrm motion.json
 ```
 
-Any rig works through exported world transforms. The format is described at the top of [the script](code/pose_audit.py), and [limits.md](references/limits.md#audit-the-clip) explains the result and where each range comes from. Python 3.8 or newer, no packages. Run the tests with `python3 -m unittest discover tests`.
+Any rig works through exported world transforms. The solver, preview and export are for VRM 0 and VRM 1.0 files and need numpy, scipy, pillow and moderngl. The format is described at the top of [the script](code/pose_audit.py), and [limits.md](references/limits.md#audit-the-clip) explains the result and where each range comes from. Search and audit need Python 3.8 or newer and no packages. Run the tests with `python3 -m unittest discover tests`.
 
 ## License
 

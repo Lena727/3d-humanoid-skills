@@ -1,6 +1,6 @@
 interface:
   display_name: Pose 3D Humanoids
-  short_description: Pose, animate, and simulate rigged 3D characters
+  short_description: Ready answers and tools for posing and animating 3D characters
   default_prompt: Use $pose-3d-humanoids to make an in-place walk cycle for my rigged
     character and verify foot contact.
   icon_small: assets/icon.svg

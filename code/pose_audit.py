@@ -23,6 +23,7 @@ import sys
 from math import acos, asin, atan2, degrees, sqrt
 
 TABLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tables")
+LOADING = 4      # frames around a contact that still count as loaded
 LOADED = {"ankle_dorsiflexion": "Foot", "wrist_flexion": "Hand"}
 SIDES = (("right", 1.0), ("left", -1.0))
 UP, DOWN, FRONT = (0.0, 1.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)   # components are (lateral, up, forward)
@@ -135,7 +136,7 @@ def measure(rest, frame, basis):
             a = unit(app(tr(D[chest]), sub(P[b["LowerArm"]], P[b["UpperArm"]])))
             a0 = unit(sub(P0[b["LowerArm"]], P0[b["UpperArm"]]))
             e, plane = safe(acos, -a[1]), degrees(atan2(a[2], a[0]))     # plane 90 is straight ahead, 0 is sideways
-            if plane > 45 or e < 5:
+            if plane > 45 or e < 5 or e > 140:              # overhead there is no front or side any more
                 m["shoulder_flexion_total"] = e
             elif plane < -45:
                 m["shoulder_flexion_total"] = -e
@@ -291,7 +292,9 @@ def main(argv):
         frames, contacts = frames[start:end], contacts[start:end]
     if not frames:
         raise SystemExit("no frames selected")
-    report, gaps = audit(rest, frames, axes, table, start, [list(c)+loaded for c in contacts])
+    # taking and giving up the load belongs to the contact
+    contacts = [set(loaded).union(*contacts[max(0, i-LOADING):i+LOADING+1]) for i in range(len(contacts))]
+    report, gaps = audit(rest, frames, axes, table, start, contacts)
     if out:
         with open(out, "w") as f:
             json.dump({"joints": report, "unmeasured": gaps}, f, indent=1)

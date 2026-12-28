@@ -1,0 +1,77 @@
+question,answer
+the leg bends backwards for a moment,knee-flips
+character skates on the ground when walking,foot-slides
+why does my guy hover a bit over the ground,foot-sinks-or-floats
+crouching looks unnatural and the butt caves in,squat-looks-broken
+elbow teleports between two frames,knee-flips
+shoulder dislocates when he rolls out of a handstand,shoulder-looks-wrung
+arm raised overhead looks torn at the armpit,raise-the-arm
+hands clip through the thighs while dropping down,arm-passes-through-body
+jump feels like being on the moon,jump-looks-floaty
+how many frames should a 50 cm jump take,jump-height-and-time
+how do I grab a ledge after a leap,jump-to-a-grab
+getting onto the roof edge,pull-up-on-a-ledge
+which foot goes first on a ladder,which-limb-moves-next
+distance between ladder rungs,how-far-can-it-reach
+avatar imported 100 times bigger,model-is-huge-or-tiny
+unity shows him facing backwards,which-way-is-forward
+blender to unreal axis conversion,engine-axes
+crumpled mesh after import maybe quaternion order,quaternion-order
+seam hiccup when the animation repeats,loop-pops
+hair snaps when the cycle restarts,hair-jumps-at-loop
+shirt shows skin at the shoulder,skin-shows-through-clothes
+should I add more vertices to the hip,more-polygons-or-bones
+eyes stare into nothing,eyes-look-dead
+mouth stays open on m and b,mouth-does-not-close
+how often should she blink,when-to-blink
+sync a dance to 128 bpm,beats-to-frames
+walking pace and step length,walk-speed
+dance looks like a robot,motion-is-robotic
+hold a sword with the right hand,grip-an-object
+carry a heavy crate,carry-something-heavy
+pushing a stuck door,push-or-pull
+sit on a chair,sit-down
+stand up from the ground,get-up-from-the-floor
+is the pose stable or would she topple,is-it-balanced
+breakdance head spin velocity,spin-speed
+wrist angle for push ups,wrist-on-the-floor
+the client says it is still weird but all checks pass,numbers-fine-eye-says-no
+no gpu how do I preview,render-without-software
+write a vrma file,export-vrma
+convert vrm 0 pose to vrm 1,vrm0-to-vrm1
+retarget onto a small child character,clip-on-another-body
+wolf legs,animal-legs
+dragon tail swinging,tail-wings-tentacles
+cape simulation blows up,cloth-explodes
+do I have to code the ik solver,from-plan-to-keys
+how long is a pull between holds,climb-timing
+knee goes inside the wall while climbing,knees-hit-the-wall
+which joint limit table do I trust,which-number-wins
+the sleeve sinks into the ground,cuff-in-the-floor
+what should I tell the client at the end,how-to-report
+the heel should come up at some point in the squat but when,heel-lift
+fingers look like a claw when idle,relaxed-fingers
+two hands on a rifle and one slides,two-hands-one-prop
+he should limp to a stop instead of freezing instantly,start-stop-turn
+cloth is hovering over the skin,cloth-sticks-or-floats
+which bones can I translate,which-bone-may-move
+candy wrapper on the lower arm,forearm-twists-like-candy
+camera angles to review the animation,which-frames-to-look-at
+no reference video available,no-reference
+how low does he bend before leaping,crouch-before-jump
+landing looks hard and stiff,landing
+stairs animation with feet in the steps,slope-stairs-moving-floor
+trembling hands in the mocap,jitter
+model has no toes bones,bone-is-missing
+smiling makes the eyes shut,smile-closes-the-eyes
+long idle pose looks like a statue,hold-looks-dead
+body hangs from a bar how should shoulders look,hang-from-hands
+export looks fine but in unreal it is broken,engine-looks-different
+knight armor bends like rubber,armor-and-hard-parts
+earrings float,jewelry-straps-bags
+make the kick faster is that possible,move-too-fast
+the scarf passes through itself and vibrates,cloth-explodes
+put a phone to the ear,hand-to-face
+knees collapse inward,knee-points-wrong-way
+how do I leave a headstand safely,headstand-exit
+user gave me nothing but a sentence,no-model-given

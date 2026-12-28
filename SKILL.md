@@ -1,59 +1,66 @@
 ---
 name: pose-3d-humanoids
-description: Use for rigging, posing, animating, retargeting, exporting and debugging 3D humanoids, hybrids and mechanical characters, including VRM and VRoid avatars. Use it whenever a character has to stand, squat, dance, fight, grip, speak or carry weight on hands or head, even if the request only says the pose looks wrong. Covers joint limits with a clip audit, facial expressions, gaze, blinks, lip sync, anime makeup, palm and foot orientation, locomotion, clothing, accessories and coupled physics in realistic and anime styles.
+description: A library of ready answers and tools for posing and animating 3D characters. Use it for any request to animate, pose, rig, retarget, export or repair a humanoid, creature or robot, for example "make a jump and climb animation", "she should dance", "the squat looks wrong", "the foot slides", "export this to VRMA". Covers walking, jumping, climbing, floor work, dance, sitting, grips, props, faces, gaze, lip sync, makeup, hair, cloth, armor, joint limits, balance, contacts, loops, VRM, VRoid, glTF, Blender, Unity and Unreal, in anime and realistic styles. Use it even if the request only says that something looks off.
 ---
 
-# Route the task
+# What to do if X
 
-Open only relevant files under references/. For a local fix select the affected chain and symptom. For a full asset cover all present chains and apply levels cumulatively. Skip unrelated languages and modules.
+This is a library. The questions that come up while animating a character are already asked, and each has one answer with its number and its check. Look the answer up instead of deriving it, because most broken poses come from a question nobody asked in time.
 
-Default to a ready-made textured rig. Preserve bind offsets and lengths. Allow Grab only on functional root or pelvis including a shared control. Use bounded local rotations for human limbs. Follow designed mechanics elsewhere.
+## 1. Name the job, read its questions
 
-| Need | Read |
+```sh
+python3 code/ask.py --tasks              # known jobs
+python3 code/ask.py --task jump climb    # every question of these jobs, answered, in working order
+```
+
+Combine jobs as the request does. A move without its own job starts from the closest one and from `move-i-half-know`. Read the whole list once before the first key: it holds the mistakes that later cost a rebuild.
+
+## 2. Build from supports
+
+For VRM avatars write a support plan and let the solver do arms, legs, contacts and flight. [examples/climb/climb.py](examples/climb/climb.py) is a complete plan for a jump, a grab, a climb and standing up on top. Copy it and change the tables.
+
+```sh
+python3 my_plan.py actor.vrm                                         # code/vrm_motion.py inside: solve, check, save
+python3 code/pose_audit.py --vrm actor.vrm motion.json               # every joint on every frame against the ranges
+python3 code/vrm_preview.py actor.vrm motion.json --sheet sheet.png  # then look at it, also from the side and rear
+python3 code/vrm_export.py actor.vrm motion.json out.vrma
+```
+
+For other rigs use the same plan and order with the engine's own IK, and feed evaluated transforms to the audit. The plan format is at the top of [code/vrm_motion.py](code/vrm_motion.py).
+
+## 3. Ask while working
+
+```sh
+python3 code/ask.py knee jumps to the other side for one frame
+```
+
+Use the words of the problem, in English. The answer comes with the current rows of tables/, a check and a link to the longer guide. Without a shell open [answers/INDEX.md](answers/INDEX.md), find the question and follow its link.
+
+If nothing fits, solve it with the guides below and add the entry, see `answer-is-missing`. A question asked twice belongs in the library.
+
+## 4. Before delivering
+
+The audit has no unexplained OVER and names no unmeasured joint, contacts hold, and you have looked at the worst frames. Numbers and eyes catch different faults, and if the user says it looks wrong while every check passes, the user is right and a check is missing. Say what was measured, what was not, and what is still imperfect.
+
+## Longer guides
+
+Answers point here. Open a guide when an answer is too short for the case.
+
+| Need | Read in references/ |
 |---|---|
 | Asset and rig mapping | asset.md |
-| Nonhuman or hybrid chain, visual style | species.md and/or style.md |
-| Limb orientation or deformation | body/frame.md plus affected rows below |
+| Nonhuman or hybrid chain, visual style | species.md, style.md |
+| Limb orientation or deformation | body/frame.md plus the affected rows below |
 | Pelvis through head | body/core.md |
-| Facial rig, capture, export, nonhuman faces | face/rig.md |
-| Acting, brows, cheeks, chin | face/expression.md |
-| Eyes, gaze, lashes, blinks | face/eyes.md |
-| Nose and nostrils | face/nose.md |
-| Jaw, teeth, tongue, lip contact | face/mouth.md |
-| Visemes and lip sync | face/speech.md |
-| Cosmetics, liner, blush, lipstick | face/makeup.md |
-| Anime face, view corrections, toon lighting | face/anime.md |
-| Facial research on request | face/sources.md |
-| Shoulder through wrist | body/arm.md |
-| Palm, dorsum, digits, hand-to-mouth grip | body/hand.md |
-| Hip through ankle | body/leg.md |
-| Sole, instep, toes, reversed foot | body/foot.md |
-| Reach, limits, build, clip audit | limits.md |
-| Deep squat, floorwork, headstand, weight on hands | support.md plus body/leg.md and body/arm.md |
-| I · pose and clearance | pose.md |
-| II · controller/export, plants, inertia | root.md, support.md, loads.md respectively |
-| III · coupled workflow | simulation.md then every applicable module it specifies |
-| Physical components at any level | materials.md, tissue.md, cloth.md, accessories.md, armor.md as applicable |
-| Implementation | integration.md or ../code/frames.py for orientation |
+| Shoulder through wrist, hand | body/arm.md, body/hand.md |
+| Hip through ankle, foot | body/leg.md, body/foot.md |
+| Reach, limits, clip audit, sources of the numbers | limits.md |
+| Contact, balance, weight on hands | support.md |
+| Face: rig, expression, eyes, nose, mouth, speech, makeup, anime, papers | face/*.md |
+| Level I · still pose | pose.md |
+| Level II · clip for an engine | root.md, support.md, loads.md |
+| Level III · physical simulation | simulation.md, then materials.md, tissue.md, cloth.md, accessories.md, armor.md |
+| Code in other languages | integration.md |
 
-Honor the requested level or choose the lowest sufficient. For optional III warn once about mesh, rig, texture, solver, memory and runtime cost. Recommend II when invisible. Respect explicit III and agree on any reduced scope.
-
-The references say how to work, tables/ at skill root holds the numbers. Load only matching rows.
-
-| Table | Holds |
-|---|---|
-| blocking.csv | Artistic starting range per joint |
-| envelope.csv, loaded.csv | Reference end range with spread and source key, free and under body weight |
-| passive.csv | Population means by age and sex, only with limits.md |
-| shoulder-rhythm.csv | Share of arm elevation taken by clavicle and scapula |
-| support-poses.csv | Joint angles of solved squat and inverted poses |
-| stride.csv, playback.csv | Example full cycles, fixed steps |
-| face-actions.csv, speech.csv | Facial action and viseme routing |
-
-Prefer calibrated data. Copy only relevant code.
-
-## Close the loop
-
-A pose can satisfy every joint you thought to check and still be impossible at the one you did not. Before delivering human motion run code/pose_audit.py over the whole clip as limits.md describes. It reads the tables above, names the worst frame per joint and side, and lists joints it could not measure. Then look at those frames from the side and rear.
-
-Report level, provenance, mappings, contacts, dependencies, measured checks and gaps as applicable. Name every unmeasured joint as a gap. Separate live, cached and approximate results. Never certify from a still or unexecuted setup.
+Take the lowest level that serves the shot. Keep bone lengths and bind data, move only the pelvis or root, rotate everything else. The numbers live in tables/ and nowhere else, so a corrected row corrects every answer.

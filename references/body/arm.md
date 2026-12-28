@@ -8,7 +8,7 @@ Parent at the thorax. Track shoulder, elbow, wrist and the hand frame. Solve app
 
 Track sternum, clavicle ends, acromion and scapular plane. Allow clavicle elevation and protraction with scapular glide and upward rotation on arm lift. Keep the scapula against the rib cage. Open the armpit on lift and compress it on lowering. Preserve the deltoid cap under sleeves. Check overhead and cross-body reaches for a detached shoulder or collapsed axilla.
 
-Above roughly 30° of elevation give the girdle about a third of the further rise. Bone-pin recordings put the arm-to-scapula ratio at [2.3 to 1 while raising](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046). tables/shoulder-rhythm.csv lists each part, from [Ludewig et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311), 12 people, averaged over planes. A rig with one shoulder bone has to stand in for clavicle and scapula together, so rotate that bone by the scapular share. The arm alone runs out near 97°.
+Above roughly 30° of elevation give the girdle about a third of the further rise. Bone-pin recordings put the arm-to-scapula ratio at [2.3 to 1 while raising](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046). tables/shoulder-rhythm.csv lists each part, from [Ludewig et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311), 12 people, averaged over planes. A rig with one shoulder bone has to stand in for clavicle and scapula together, so rotate that bone by the scapular share. The arm alone runs out near 120° with the hand straight up, and was at 97° in recordings of a 133° reach.
 
 ## Upper arm
 

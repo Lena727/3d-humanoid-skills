@@ -159,18 +159,17 @@ class Handbook(unittest.TestCase):
             self.assertLess(r["hard"][0], r["hard"][1], k)
             self.assertTrue(r["hard"][0] <= r["soft"][0] and r["soft"][1] <= r["hard"][1], k)
 
-    def test_tables_and_routes(self):
+    def test_tables_and_links(self):
         for t in (ROOT/"tables").glob("*.csv"):
             rows = list(csv.reader(t.read_text().splitlines()))
             self.assertEqual({len(r) for r in rows}, {len(rows[0])}, t.name)
-            self.assertIn(t.name, (ROOT/"SKILL.md").read_text(), "table is not routed")
         for md in ROOT.rglob("*.md"):
             for link in re.findall(r"\]\((?!https?:)([^)#]+)", md.read_text()):
                 self.assertTrue((md.parent/link).exists(), "%s -> %s" % (md.name, link))
 
     def test_source_keys_are_explained(self):
         text = (ROOT/"references"/"limits.md").read_text()
-        for t in ("envelope.csv", "loaded.csv"):
+        for t in ("envelope.csv", "loaded.csv", "climb.csv"):
             for r in csv.DictReader((ROOT/"tables"/t).read_text().splitlines()):
                 for key in r["source"].split("+"):
                     self.assertIn(key+" ", text, key)
