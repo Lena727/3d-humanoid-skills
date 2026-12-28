@@ -34,6 +34,7 @@ Watch the last two beats. **A** kicks forward while **B** taps sideways and clos
 - **Catch subtle pose errors.** Check which way a palm faces, whether a knee bends correctly, and where a foot should stay planted.
 - **Match the work to the shot.** Choose a static pose, a game-ready motion workflow, or detailed simulation of skin, clothing, and gear.
 - **Adapt to the character.** Use different rules for anime faces, realistic expressions, animal-like legs, and mechanical limbs on the same rig.
+- **Audit the whole clip.** [One command](code/pose_audit.py) checks every joint on every frame against published ranges, names the worst frame and lists what it could not measure.
 - **Reuse the math.** Get [reference tables](tables/) and [code](code/) for joint limits, reach, and stride timing in JavaScript, TypeScript, Python, C#, and C++.
 
 ## Try it
@@ -41,3 +42,19 @@ Watch the last two beats. **A** kicks forward while **B** taps sideways and clos
 Point your agent to [SKILL.md](SKILL.md) and give it the rig and animation clip.
 
 > Fix the foot slide in this walk cycle. Keep world movement in code and measure how far each planted foot drifts before and after the fix.
+
+## How it is built
+
+[SKILL.md](SKILL.md) is a short router. It sends the agent to the one or two guides in [references](references/) that fit the task, and those point to the numbers in [tables](tables/). Change a number in one CSV and both the guides and the audit follow it.
+
+## Check a clip
+
+```sh
+python3 code/pose_audit.py --vrm actor.vrm motion.json
+```
+
+Any rig works through exported world transforms. The format is described at the top of [the script](code/pose_audit.py), and [limits.md](references/limits.md#audit-the-clip) explains the result and where each range comes from. Python 3.8 or newer, no packages. Run the tests with `python3 -m unittest discover tests`.
+
+## License
+
+[CC0 1.0](LICENSE). Use, change and sell it without asking or crediting. Linked papers, downloaded VRoid models and brand names shown in the example renders belong to their owners.
