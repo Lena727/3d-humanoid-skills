@@ -138,4 +138,9 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    try:
+        import signal
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)          # stay quiet when the output is cut by head
+    except (ImportError, AttributeError, ValueError):
+        pass
     sys.exit(main(sys.argv[1:]))
