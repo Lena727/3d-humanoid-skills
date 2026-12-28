@@ -7,6 +7,8 @@ description: A library of ready answers and tools for posing and animating 3D ch
 
 This is a library. The questions that come up while animating a character are already asked, and each has one answer with its number and its check. Look the answer up instead of deriving it, because most broken poses come from a question nobody asked in time.
 
+Commands run from the folder of this file.
+
 ## 1. Name the job, read its questions
 
 ```sh
