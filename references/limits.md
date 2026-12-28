@@ -12,4 +12,30 @@ Use [Soucie et al.](https://pubmed.ncbi.nlm.nih.gov/21070485/) for passive popul
 
 Use the bundled passive means only with matching metadata and protocol ([CDC study tables](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1715172647.html)). Preserve the reported extension sign. A negative extension means a shortfall from neutral. Do not feed these columns into an active clamp. Shoulder flexion includes girdle motion. Forearm rows correspond to CDC elbow pronation and supination.
 
+## Audit the clip
+
+Run the audit on evaluated transforms after constraints, smoothing and baking.
+
+```sh
+python3 code/pose_audit.py --vrm actor.vrm motion.json   # VRM skeleton with local rotations
+python3 code/pose_audit.py clip.json                     # evaluated world transforms, any rig
+```
+
+The file header gives both schemas. For another format export world positions and rotations under VRM humanoid names. Mark limbs carrying weight as contacts so the ankle and wrist use loaded.csv.
+
+| State | Meaning | Do |
+|---|---|---|
+| ok | Inside blocking.csv | Continue |
+| review | Past the artistic range, inside the reference | Look at the named frame. Keep it if the action calls for it |
+| OVER | Past envelope.csv by more than its margin | Fix the pose upstream |
+| NOT MEASURED | A table row has no bone or landmark | Map the bone or report the gap |
+
+Fix OVER at its cause. A joint usually exceeds its range because a neighbor did not contribute, so recruit the spine, girdle, heel or support placement first and leave the clamp for last. If a performer or design exceeds the reference, pass --override with the reason. It is printed with the result.
+
+Hip and shoulder flexion are elevations from the trunk down axis, so they stay comparable as the limb opens sideways. Hip rotation follows flexion, abduction, then rotation about the thigh. Shoulder rotation is measured after the shortest swing from the hanging arm and is undefined near vertical. An audit covers single joints. It does not judge balance, collisions, coupled limits or style.
+
+Source keys in the tables, joined by + when the two ends of a range differ: cdc_sd is the pooled mean and SD of 674 people ([CDC dataset description](https://stacks.cdc.gov/view/cdc/153156/cdc_153156_DS1.pdf)), passive and unloaded. dva is the average range list of the [Australian Department of Veterans' Affairs](https://clik.dva.gov.au/revocation-garp-4/medical-impairment/part-system-specific-assessment/chapter-3-impairment-spine-and-limbs/part-35-ranges-joint-movement/table-351-average-ranges-joint-movements), which gives no spread, so its margin of 10° is a project choice. bone_pin is [Braman et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046), 12 people reaching overhead. lunge is [Konor et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988), 20 people, inclinometer. geometry follows from a flat palm under a vertical forearm and says nothing about comfort. uncited is a [teaching page](https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html) without a study behind its number. Replace weak rows first when better data turn up.
+
+## Blocking ranges
+
 For a first blocking pass use the bundled blocking intervals in degrees around anatomical neutral. Positive follows the named action on either side. Treat each as a single-axis animation preset. Refine against the actual rig and neighboring joints before approving. Cache validated bounds by rig revision, side, pose range, outfit and load. Invalidate affected entries on geometry, weights or constraint changes. Check live collisions even on a cache hit.

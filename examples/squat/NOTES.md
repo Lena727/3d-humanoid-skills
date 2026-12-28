@@ -20,6 +20,8 @@ Both takes are silent and last six seconds at 24 fps. Inspect the wide view for 
 
 Alignment is the dot product of the right hand's local up axis in this rig and the head's forward direction after posing. A value of 1 means they point the same way. The lighter measurement includes ignition and release. A starts the flame as the lighter approaches, while B aligns the nozzle first. Timing and gesture are creative choices. These are marker checks for one pair of takes. They do not measure pressure, balance, mesh penetration or overall artistic quality.
 
+A later run of [code/pose_audit.py](../../code/pose_audit.py) with both feet marked as loaded finds one joint over the reference range in each take, the right forearm at 104° (A) and 105° (B) of supination. Hips peak at 131° in both, just inside the range.
+
 ## Replay
 
 Run here with Python 3.12, EGL, DejaVu Sans Bold and FFmpeg. The [VRoid HairSample_Female base](https://github.com/madjin/vrm-samples/blob/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Female.vrm) is marked CC0 in its embedded metadata. Download it separately.

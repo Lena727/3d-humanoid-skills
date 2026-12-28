@@ -31,4 +31,6 @@ For each of 120 displayed samples, take the minimum world Y of all skinned verti
 | A · without skill | +0.47 mm | +0.49 mm | +0.50 mm |
 | B · with skill | −0.42 mm | 0.00 mm | 0.00 mm |
 
+A later run of [code/pose_audit.py](../../code/pose_audit.py) with both feet marked as loaded puts take A over the reference range at both shoulders, with the arms up to 57° behind the body. Take B has no joint over range.
+
 Both clips return exactly to their starting pose. These measurements describe the lowest point on either shoe at the sampled times. They do not measure horizontal slip, rhythm, physical balance or perceptual quality.

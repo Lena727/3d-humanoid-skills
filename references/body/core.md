@@ -6,7 +6,7 @@ Use the hip centers, anterior pelvic landmarks and sacrum to establish left/righ
 
 ## Spine and abdomen
 
-Track sacrum, lumbar chain, sternum and base of neck. Share flexion, lateral bend and twist across available joints. Shorten the inside contour and lengthen the outside. Let abdominal mass displace at the belt and against thighs. Check waist volume, shoulder–pelvis counterrotation and rib–pelvis clearance.
+Track sacrum, lumbar chain, sternum and base of neck. Share flexion, lateral bend and twist across available joints. A straight back over a steep pelvis hands the missing bend to the hips and shoulders, so set trunk flexion together with pelvic tilt. Shorten the inside contour and lengthen the outside. Let abdominal mass displace at the belt and against thighs. Check waist volume, shoulder–pelvis counterrotation and rib–pelvis clearance.
 
 ## Rib cage and chest
 
